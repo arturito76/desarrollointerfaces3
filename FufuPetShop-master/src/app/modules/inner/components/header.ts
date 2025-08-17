@@ -1,0 +1,101 @@
+import { Component, inject, signal } from '@angular/core';
+import { toSignal } from '@angular/core/rxjs-interop';
+import { RouterLink, RouterLinkActive } from '@angular/router';
+import { User, UserRole, users } from '../../../../../backend';
+import { AuthService } from '../../../auth/auth.service';
+import HeaderSelector from './header-selector';
+import { HasRoleDirective } from '../../../core/hasRole.directive';
+
+@Component({
+  selector: 'app-header',
+  template: `
+    <nav class="navbar navbar-expand-lg bg-body-tertiary">
+      <div class="container">
+        <a class="navbar-brand" href="#">Bienvendio al área de administrador</a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarNav">
+          <ul class="navbar-nav me-auto">
+            <li class="nav-item">
+              <a
+                class="nav-link active"
+                [routerLinkActiveOptions]="{ exact: true }"
+                routerLinkActive="active"
+                routerLink="/intranet"
+              >
+                Panel
+
+              </a>
+            </li>
+            <li class="nav-item">
+              <a
+                class="nav-link active"
+                *hasRole="['sales', 'admin']"
+                routerLinkActive="active"
+                routerLink="/intranet/orders"
+              >
+                Productos
+              </a>
+            </li>
+            <li class="nav-item">
+              <a
+                class="nav-link active"
+                *hasRole="['manager', 'admin']"
+                routerLinkActive="active"
+                routerLink="/intranet/reports"
+              >
+           
+              </a>
+            </li>
+            <li class="nav-item">
+              <a
+                class="nav-link active"
+                *hasRole="['admin']"
+                routerLinkActive="active"
+                routerLink="/intranet/admin"
+              >
+                Admin
+              </a>
+            </li>
+          </ul>
+          <form class="d-flex" role="search">
+            <input class="form-control me-2" type="search" placeholder="Buscar" aria-label="Search"/>
+            <button class="btn btn-outline-success" type="submit">Buscar</button>
+          </form>
+        </div>
+      </div>
+    </nav>
+    <header>
+      <div>
+        <app-header-selector
+          (logout)="logout()"
+          (userChanged)="selectedUser($event)"
+          [currentUser]="currentUser()"
+          [users]="users()"
+        />
+      </div>
+    </header>
+  `,
+  styleUrl:"./header.css",
+  imports: [RouterLink, HeaderSelector, RouterLinkActive, HasRoleDirective],
+})
+export default class Header {
+  private _authService = inject(AuthService);
+
+  currentUser = toSignal(this._authService.currentUser$);
+
+  users = signal(users);
+
+  logout() {
+    this._authService.logout();
+  }
+
+  selectedUser(user: User) {
+    this._authService.login(user.email).subscribe();
+  }
+
+  hasRole(roles: UserRole[]) {
+    return this.currentUser()?.roles.some((role) => roles.includes(role));
+  }
+}

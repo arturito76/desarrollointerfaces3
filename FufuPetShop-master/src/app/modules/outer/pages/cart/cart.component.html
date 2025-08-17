@@ -1,0 +1,39 @@
+<div class="cart-container">
+  <div class="cart-header">
+    <h2>Mi Carrito</h2>
+    <p>En este apartado podrá ver todos los productos agregados a su carrito de los cuales podrá quitar y agregar.</p>
+  </div>
+
+  <div *ngIf="cartItems.length > 0; else emptyCart" class="cart-items">
+    <div *ngFor="let item of cartItems" class="cart-item">
+      <img [src]="item.images" alt="{{ item.name }}" class="cart-item-image">
+      <div class="cart-item-details">
+        <p class="cart-item-name">{{ item.title }}</p>
+        <p class="cart-item-price">S/ {{ item.price | number:'1.2-2' }}</p>
+      </div>
+      <div class="cart-item-quantity">
+        <button (click)="updateQuantity(item, -1)" class="quantity-btn">-</button>
+        <span>{{ item.quantity }}</span>
+        <button (click)="updateQuantity(item, 1)" class="quantity-btn">+</button>
+      </div>
+      <button (click)="removeItem(item)" class="remove-btn">Eliminar</button>
+    </div>
+  </div>
+
+  <ng-template #emptyCart>
+    <p>No hay productos en el carrito.</p>
+  </ng-template>
+
+  <div *ngIf="cartItems.length > 0" class="cart-summary">
+    <p><strong>Total:</strong> S/ {{ total | number:'1.2-2' }}</p>
+ 
+  </div>
+  <button (click)="mostrarPago = !mostrarPago" class="checkout-btn">
+  Ir a pagar
+</button>
+
+<div *ngIf="mostrarPago">
+  <app-payment></app-payment>
+</div>
+
+</div>

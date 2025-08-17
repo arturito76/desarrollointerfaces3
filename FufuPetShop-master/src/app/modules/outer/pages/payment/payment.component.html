@@ -1,0 +1,52 @@
+<div class="p-4 rounded-lg shadow bg-white max-w-md mx-auto">
+  <h2 class="text-xl font-bold mb-4">Método de Pago </h2>
+  <img class="logotarjeta" src="https://www.hostdron.com/wp-content/uploads/2019/06/pagopaypal.jpg">
+
+  <form [formGroup]="paymentForm" (ngSubmit)="pagar()">
+
+    <!-- Selección del método -->
+    <div class="mb-4">
+      <label class="mr-4">
+        <input type="radio" value="card" formControlName="method" /> Tarjeta
+      </label>
+      <label>
+        <input type="radio" value="paypal" formControlName="method" /> PayPal
+      </label>
+    </div>
+
+    <!-- Inputs tarjeta -->
+    <div *ngIf="paymentForm.value.method === 'card'">
+      <input formControlName="cardNumber" placeholder="1234 5678 9012 3456"
+             class="border p-2 w-full rounded mb-2" />
+
+      <input formControlName="expiry" placeholder="MM/AA"
+             class="border p-2 w-full rounded mb-2" />
+
+      <input formControlName="cvv" placeholder="123"
+             class="border p-2 w-full rounded mb-4" />
+    </div>
+
+    <!-- PayPal -->
+    <div *ngIf="paymentForm.value.method === 'paypal'" class="mb-4">
+      <div class="paypal-box">
+    <img src="https://upload.wikimedia.org/wikipedia/commons/a/a4/Paypal_2014_logo.png" alt="PayPal">
+    <h3>Simulación de Pago</h3>
+    <input type="text" placeholder="Nombre completo">
+    <input type="email" placeholder="Correo de PayPal">
+    <input type="number" placeholder="Monto (USD)">
+    <button>Pagar con PayPal</button>
+  </div>
+    </div>
+
+    <button type="submit"
+            class="btn btn-primary">
+      Pagar
+    </button>
+    <br>
+  
+
+    
+  </form>
+  
+  
+

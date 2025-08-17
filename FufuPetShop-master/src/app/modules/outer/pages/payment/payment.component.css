@@ -1,0 +1,138 @@
+.logotarjeta{
+    width: 400px;
+}/* Contenedor principal */
+div {
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+}
+
+/* Caja del formulario */
+.p-4 {
+  background: #ffffff;
+  border-radius: 12px;
+  box-shadow: 0px 4px 12px rgba(0, 0, 0, 0.1);
+  padding: 24px;
+  transition: all 0.3s ease-in-out;
+}
+
+.p-4:hover {
+  transform: translateY(-3px);
+  box-shadow: 0px 6px 16px rgba(0, 0, 0, 0.15);
+}
+
+/* Título */
+h2 {
+  text-align: center;
+  color: #333;
+  font-size: 1.4rem;
+  margin-bottom: 16px;
+}
+
+/* Imagen */
+.logotarjeta {
+  display: block;
+  margin: 0 auto 20px auto;
+  max-width: 180px;
+  transition: transform 0.3s;
+}
+
+.logotarjeta:hover {
+  transform: scale(1.05);
+}
+
+/* Labels de radio */
+label {
+  margin-right: 16px;
+  font-weight: 500;
+  cursor: pointer;
+  color: #444;
+}
+
+input[type="radio"] {
+  margin-right: 6px;
+  accent-color: #2563eb; /* azul */
+}
+
+/* Inputs de texto */
+input[type="text"],
+input[formControlName] {
+  border: 1px solid #ddd;
+  padding: 10px 12px;
+  width: 100%;
+  border-radius: 8px;
+  margin-bottom: 12px;
+  font-size: 14px;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+input:focus {
+  outline: none;
+  border-color: #2563eb;
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.2);
+}
+
+/* Botón */
+.btn {
+  width: 100%;
+  padding: 12px;
+  font-size: 15px;
+  border-radius: 8px;
+  font-weight: bold;
+  cursor: pointer;
+  border: none;
+  transition: background 0.3s, transform 0.2s;
+}
+
+.btn-primary {
+  background: #2563eb;
+  color: #fff;
+}
+
+.btn-primary:hover {
+  background: #1d4ed8;
+  transform: scale(1.02);
+}
+body { 
+  font-family: Arial, sans-serif; 
+  background: #f2f2f2; 
+  display:flex; 
+  justify-content:center; 
+  align-items:center; 
+  height:100vh; 
+}
+
+.paypal-box { 
+  background: #fff; 
+  padding: 20px; 
+  border-radius: 8px; 
+  box-shadow: 0 4px 10px rgba(0,0,0,0.1); 
+  width: 300px; 
+  text-align: center; 
+}
+
+.paypal-box img { 
+  width: 120px; 
+  margin-bottom: 15px; 
+}
+
+.paypal-box input { 
+  width: 100%; 
+  padding: 10px; 
+  margin: 8px 0; 
+  border: 1px solid #ccc; 
+  border-radius: 5px; 
+}
+
+.paypal-box button { 
+  background: #0070ba; 
+  color: white; 
+  border: none; 
+  padding: 10px; 
+  width: 100%; 
+  border-radius: 5px; 
+  font-size: 16px; 
+  cursor: pointer; 
+}
+
+.paypal-box button:hover { 
+  background: #005a99; 
+}

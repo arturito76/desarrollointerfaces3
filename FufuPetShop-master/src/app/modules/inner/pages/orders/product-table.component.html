@@ -1,0 +1,125 @@
+<div class="container myTables">
+  <h1>Productos</h1>
+  <br/>
+  <button type="button" class="btn btn-warning" data-bs-toggle="modal" data-bs-target="#exampleModal">Añade nuevo producto</button>
+  <br/>
+    <br/>
+  <table class="table">
+    <thead class="table-dark">
+      <tr>
+        <th scope="col">id</th>
+        <th scope="col">Nombre</th>
+        <th scope="col">Descripción</th>
+        <th scope="col">Categoría</th>
+        <th scope="col">Marca</th>
+        <th scope="col">Precio</th>
+        <th scope="col">Stock</th>
+        <th scope="col">Acciones</th>
+      </tr>
+    </thead>
+    <tbody>
+      @for (item of products; track item.id) {
+        <tr>
+          <th scope="row">{{item.id}}</th>
+          <td>{{item.name}}</td>
+          <td>{{item.description}}</td>
+          <td>{{item.category}}</td>
+          <td>{{item.brand}}</td>
+          <td>{{item.price}}</td>
+          <td>{{item.stock}}</td>
+          <td>
+            <button type="button" class="btn btn-warning" (click)="viewProduct(item)"
+            data-bs-toggle="modal" data-bs-target="#viewProductModal">Ver</button>
+            <button type="button" class="btn btn-primary" (click)="editProduct(item)"
+            data-bs-toggle="modal" data-bs-target="#editProductModal">Actualizar</button>
+            <button type="button" class="btn btn-danger" (click)="deleteProduct(item.id)">Eliminar</button>
+          </td>
+        </tr>
+      }
+
+    </tbody>
+  </table>
+
+  <div class="modal fade" id="exampleModal" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
+    <div class="modal-dialog">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h1 class="modal-title fs-5" id="exampleModalLabel">Agregar nuevo Producto</h1>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body">
+          <form #productForm="ngForm" (ngSubmit)="addProduct(productForm.value)">
+            <input type="text" class="form-control" placeholder="Ingresa nombre" name="name" ngModel>
+            <br>
+            <input type="text" class="form-control" placeholder="Ingresa descripción" name="description" ngModel>
+            <br>
+            <input type="text" class="form-control" placeholder="Ingresa categoría" name="category" ngModel>
+            <br>
+            <input type="text" class="form-control" placeholder="Ingresa marca" name="brand" ngModel>
+            <br>
+            <input type="text" class="form-control" placeholder="Ingresa precio" name="price" ngModel>
+            <br>
+            <input type="text" class="form-control" placeholder="Ingresa stock" name="stock" ngModel>
+            <br>
+            <button type="submit" class="btn btn-danger">Añadir Producto</button>
+          </form>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cerrar</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal fade" id="viewProductModal" tabindex="-1" aria-labelledby="viewProductModalLabel" aria-hidden="true">
+    <div class="modal-dialog">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h1 class="modal-title fs-5" id="viewProductModalLabel">Detalles del Producto</h1>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+        </div>
+        <div class="modal-body" *ngIf="selectedProduct">
+          <p><strong>ID:</strong> {{ selectedProduct.id }}</p>
+          <p><strong>Nombre:</strong> {{ selectedProduct.name }}</p>
+          <p><strong>Descripción:</strong> {{ selectedProduct.description }}</p>
+          <p><strong>Categoría:</strong> {{ selectedProduct.category }}</p>
+          <p><strong>Marca:</strong> {{ selectedProduct.brand }}</p>
+          <p><strong>Precio:</strong> {{ selectedProduct.price }}</p>
+          <p><strong>Stock:</strong> {{ selectedProduct.stock }}</p>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cerrar</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal fade" id="editProductModal" tabindex="-1" aria-labelledby="editProductModalLabel" aria-hidden="true">
+    <div class="modal-dialog">
+      <div class="modal-content" *ngIf="editedProduct">
+        <div class="modal-header">
+          <h1 class="modal-title fs-5" id="editProductModalLabel">Editar Producto</h1>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+        </div>
+        <div class="modal-body">
+          <form #editProductForm="ngForm" (ngSubmit)="updateProduct(editedProduct)">
+            <input type="text" class="form-control" name="name" [(ngModel)]="editedProduct.name" placeholder="Nombre" required>
+            <br/>
+            <input type="text" class="form-control" name="description" [(ngModel)]="editedProduct.description" placeholder="Descripción" required>
+            <br/>
+            <input type="text" class="form-control" name="category" [(ngModel)]="editedProduct.category" placeholder="Categoría" required>
+            <br/>
+            <input type="text" class="form-control" name="brand" [(ngModel)]="editedProduct.brand" placeholder="Marca" required>
+            <br/>
+            <input type="number" class="form-control" name="price" [(ngModel)]="editedProduct.price" placeholder="Precio" required>
+            <br/>
+            <input type="number" class="form-control" name="stock" [(ngModel)]="editedProduct.stock" placeholder="Stock" required>
+            <br/>
+            <button type="submit" class="btn btn-primary" data-bs-dismiss="modal">Guardar Cambios</button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+

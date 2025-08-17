@@ -1,0 +1,40 @@
+<nav class="navbar">
+  <div class="logo">
+    <img src="https://i.postimg.cc/6pBM4hsB/pngtree-cartoon-siamese-cat-sits-in-front-of-a-circular-frame-with-vector-png-image-6901372.png" alt="WAGGY Pet Shop">
+    <a class="navbar-brand" href="#">Fufu's Pet Shop</a>
+  </div>
+    <div class="search">
+    <input type="text" placeholder="Busque más de 1000 productos">
+    <button><i class="bi bi-search"></i></button>
+  </div>
+  <div class="contact-info">
+    <p class="phone"><i class="bi bi-telephone"></i>+51 990594680</p>
+    <p class="email"><i class="bi bi-envelope"></i>fufupetshop&#64;gmail.com</p>
+  </div>
+
+  <div class="icons">
+    <a routerLink="/auth/login" class="user-icon"><i class="bi bi-person-fill"></i></a>
+    <a href="#" class="heart-icon"><i class="bi bi-heart-fill"></i></a>
+    <a routerLink="cart" class="cart-icon"><i class="bi bi-cart4"></i><span class="cart-count">{{ cartCount }}</span></a>
+  </div>
+</nav>
+
+<nav>    
+  <ul class="menu">
+    <li><a href="#" class="menu-item" routerLink="">Inicio</a></li>
+    
+    <li class="dropdown">
+      <a href="#" class="menu-item">Categorías</a>
+      <div class="dropdown-content">
+        <a href="#">Ropa</a>
+        <a href="#">Comida</a>
+        <a href="#">Juguetes</a>
+      </div>
+    </li>
+
+    <li><a href="#" class="menu-item" routerLink="gallery">Catálogo</a></li>
+    <li><a href="#" class="menu-item" routerLink="aboutus">Sobre nosotros</a></li>
+    <li><a href="#" class="menu-item" routerLink="contact">Contactános</a></li>
+    <li><a href="#" class="menu-item">Soporte</a></li>
+  </ul>
+</nav>
